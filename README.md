@@ -70,4 +70,31 @@ mvn spring-boot:run
 2. Certifique-se de que não deixou comentários temporários ou códigos mortos.
 3. Submeta o link do seu repositório ou envie o arquivo `.zip` conforme as instruções enviadas pelo seu recrutador.
 
+---
+
+## ✅ Implementação Realizada
+
+Foram implementados os pontos solicitados no desafio:
+
+- `DeliveryTripService#createTrip`
+  - valida os dados de entrada
+  - busca o veículo informado
+  - impede criação de viagem com carga acima da capacidade máxima
+  - persiste a viagem com status inicial `PENDING`
+
+- `DeliveryTripService#completeTrip`
+  - busca a viagem por ID
+  - calcula o consumo de combustível com base na eficiência do veículo
+  - atualiza `fuelConsumptionLiters`
+  - finaliza a viagem com status `COMPLETED`
+
+- `DeliveryTripController`
+  - expõe `POST /api/trips` com retorno `201 Created`
+  - expõe `POST /api/trips/{id}/complete` com retorno `200 OK`
+
+### Observações
+
+- O projeto utiliza H2 em memória no perfil de teste.
+- Foi adicionado `.gitignore` para evitar versionamento de artefatos de build.
+
 *Boa sorte! Estamos ansiosos para ver sua solução.* 😊
